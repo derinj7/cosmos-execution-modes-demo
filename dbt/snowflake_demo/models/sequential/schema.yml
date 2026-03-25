@@ -1,0 +1,152 @@
+version: 2
+
+models:
+  - name: seq_model_01_raw_data
+    description: "Generates 1000 rows of synthetic order data using Snowflake GENERATOR. No source tables required."
+
+  - name: seq_model_02_data_validation
+    description: "Filters records that fail basic data quality checks."
+
+  - name: seq_model_03_data_enrichment
+    description: "Derives date-based attributes (year, month, quarter, season) from order_date."
+
+  - name: seq_model_04_business_logic
+    description: "Classifies orders into size tiers and computes recognised revenue."
+
+  - name: seq_model_05_aggregation
+    description: "Adds per-customer window aggregates: total revenue, order count, cumulative revenue."
+
+  - name: seq_model_06_risk_scoring
+    description: "Assigns churn risk level and customer segment (vip/premium/standard)."
+
+  - name: seq_model_07_ml_features
+    description: "Computes normalised ratio features suitable for ML models."
+
+  - name: seq_model_08_performance_metrics
+    description: "Adds percentile ranks and revenue decile for each order."
+
+  - name: seq_model_09_reporting_prep
+    description: "Applies display-friendly labels and selects final columns for the first checkpoint."
+
+  - name: seq_model_10_final_summary
+    description: "Checkpoint 1 (table): materialises the enriched and scored dataset."
+
+  - name: seq_model_11_customer_segments
+    description: "Computes RFM recency, frequency, and monetary scores."
+
+  - name: seq_model_12_rfm_composite
+    description: "Combines RFM scores into a composite score and segment label."
+
+  - name: seq_model_13_product_tagging
+    description: "Tags products into categories and product lines based on product_id."
+
+  - name: seq_model_14_channel_attribution
+    description: "Assigns acquisition channel and device type using customer_id."
+
+  - name: seq_model_15_geographic_proxy
+    description: "Assigns a proxy region and city tier based on customer_id."
+
+  - name: seq_model_16_cohort_assignment
+    description: "Assigns orders to acquisition cohort quarters."
+
+  - name: seq_model_17_retention_signals
+    description: "Flags customers as retained, at-risk, or lapsed."
+
+  - name: seq_model_18_engagement_score
+    description: "Computes a composite engagement score from multiple signals."
+
+  - name: seq_model_19_ltv_estimate
+    description: "Estimates annualised and projected customer lifetime value."
+
+  - name: seq_model_20_second_checkpoint
+    description: "Checkpoint 2 (table): materialises the customer-enriched dataset."
+
+  - name: seq_model_21_funnel_stage
+    description: "Classifies orders into marketing funnel stages."
+
+  - name: seq_model_22_conversion_metrics
+    description: "Adds conversion flag and conversion-related metrics."
+
+  - name: seq_model_23_experiment_groups
+    description: "Assigns orders to A/B and multivariate experiment groups."
+
+  - name: seq_model_24_experiment_metrics
+    description: "Computes per-group experiment metrics via window aggregation."
+
+  - name: seq_model_25_uplift_estimate
+    description: "Estimates treatment uplift vs control group."
+
+  - name: seq_model_26_demand_signals
+    description: "Aggregates demand signals by product category and season."
+
+  - name: seq_model_27_forecast_features
+    description: "Derives rolling-window features for demand forecasting."
+
+  - name: seq_model_28_anomaly_features
+    description: "Computes z-scores for amount and revenue anomaly detection."
+
+  - name: seq_model_29_outlier_flags
+    description: "Flags statistical outliers based on z-score thresholds."
+
+  - name: seq_model_30_third_checkpoint
+    description: "Checkpoint 3 (table): materialises the analytics-enriched, quality-flagged dataset."
+
+  - name: seq_model_31_cleaned_dataset
+    description: "Removes confirmed outliers to produce a clean analytical dataset."
+
+  - name: seq_model_32_model_scoring
+    description: "Computes a propensity-to-buy score using a weighted formula."
+
+  - name: seq_model_33_score_deciles
+    description: "Bins propensity scores into deciles for targeting."
+
+  - name: seq_model_34_action_recommendations
+    description: "Maps each customer to a recommended marketing action."
+
+  - name: seq_model_35_priority_queue
+    description: "Ranks orders by combined priority for outreach scheduling."
+
+  - name: seq_model_36_alert_conditions
+    description: "Evaluates alert trigger conditions for operational monitoring."
+
+  - name: seq_model_37_operational_metrics
+    description: "Computes operational KPIs per region and acquisition channel."
+
+  - name: seq_model_38_executive_summary_prep
+    description: "Attaches executive-level segment and account tier flags."
+
+  - name: seq_model_39_compliance_check
+    description: "Runs basic compliance and data governance checks."
+
+  - name: seq_model_40_fourth_checkpoint
+    description: "Checkpoint 4 (table): materialises the scored, actioned, compliance-checked dataset."
+
+  - name: seq_model_41_quality_dimensions
+    description: "Aggregates data quality dimension scores per order."
+
+  - name: seq_model_42_governance_tags
+    description: "Attaches data governance metadata and assigns gold/silver/bronze data tier."
+
+  - name: seq_model_43_archival_candidates
+    description: "Identifies records that are candidates for archival."
+
+  - name: seq_model_44_notification_prep
+    description: "Determines which orders should trigger a downstream notification."
+
+  - name: seq_model_45_reporting_layer
+    description: "Clean reporting layer with all analytical columns selected."
+
+  - name: seq_model_46_pre_final_validation
+    description: "Last-mile null checks before the final output table."
+
+  - name: seq_model_47_deduplication
+    description: "Deduplicates on order_id, keeping the highest-quality record."
+
+  - name: seq_model_48_sla_check
+    description: "Flags orders that breach SLA expectations."
+
+  - name: seq_model_49_enrichment_audit
+    description: "Attaches pipeline run metadata for audit traceability."
+
+  - name: seq_model_50_final_output
+    description: "Final output (table): the fully enriched, validated, and audited orders dataset."

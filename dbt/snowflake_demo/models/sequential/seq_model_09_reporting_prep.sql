@@ -1,0 +1,35 @@
+{{ config(materialized='view') }}
+
+-- Apply display-friendly labels and select final columns for checkpoint.
+SELECT
+    order_id,
+    customer_id,
+    product_id,
+    amount,
+    revenue,
+    cancelled_amount,
+    order_date,
+    order_year,
+    order_month,
+    order_quarter,
+    season,
+    status,
+    rating,
+    order_tier,
+    customer_segment,
+    churn_risk,
+    days_since_last_order,
+    customer_total_revenue,
+    customer_order_count,
+    customer_avg_order_value,
+    avg_revenue_per_order,
+    amount_vs_avg_ratio,
+    order_revenue_share,
+    is_recent_customer,
+    is_high_rated,
+    amount_percentile,
+    revenue_percentile,
+    frequency_percentile,
+    revenue_decile,
+    CONCAT(customer_segment, ' / ', churn_risk, ' risk') AS segment_risk_label
+FROM {{ ref('seq_model_08_performance_metrics') }}
