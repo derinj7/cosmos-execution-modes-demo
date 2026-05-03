@@ -156,3 +156,5 @@ To use this pipeline with your own Astronomer deployment, add these secrets to y
 - [Cosmos Execution Modes](https://astronomer.github.io/astronomer-cosmos/getting_started/execution-modes.html)
 - [Cosmos WATCHER Mode](https://astronomer.github.io/astronomer-cosmos/getting_started/watcher.html)
 - [Astronomer Cosmos GitHub](https://github.com/astronomer/astronomer-cosmos)
+
+<!-- IDE-SYNC-TEST: this commit was made on main from GitHub -->
